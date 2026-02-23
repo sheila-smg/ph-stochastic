@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ph-stochastic"
+version = "0.1.0"
+description = "Progressive Hedging stochastic optimizer (Rockafellar & Wets, 1991)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+keywords = ["stochastic-programming", "progressive-hedging", "optimization", "pyomo"]
+dependencies = [
+    "pyomo>=6.0",
+    "numpy>=1.23",
+    "pandas>=1.5",
+    "scipy>=1.9",
+    "matplotlib>=3.6",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ph*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
